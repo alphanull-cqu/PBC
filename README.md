@@ -1,5 +1,5 @@
 # Prototype-Guided Bidirectional Counterattack 🚀
-
+**Accepted at AAAI 2027 (Main Technical Track).**
 The following is the implementation code for our work: **"[One Perturbation Is All You Need: Universal Test-Time Defense for CLIP via Prototype-Guided Bidirectional Optimization]()"**.
 
 
