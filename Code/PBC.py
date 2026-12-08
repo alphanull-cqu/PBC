@@ -1,15 +1,3 @@
-
-#            r"udp_results/udp_oxf_06lam.pt",
-#            r"udp_results/udp_flower102_06lam.pt",
-#            r"udp_results/udp_dtd_06lam.pt",
-#            r"udp_results/udp_cars_06lam.pt",
-#            r"udp_results/udp_caltech256_06lam.pt",
-#            r"udp_results/udp_food_06lam.pt",
-#            r"udp_results/udp_imagenet_06lam.pt"
-#            r"udp_results/udp_cifar10_06lam.pt"    
-#            r"udp_results/udp_stl_06lam.pt"    
-#            r"udp_results/udp_caltech101_06lam.pt"
-#            r"udp_results/udp_cifar100_06lam.pt"
 from __future__ import print_function
 import argparse
 import os
