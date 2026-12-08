@@ -33,7 +33,7 @@ soon
 ```
 
 
-## 🙏 Ackowledgement
+## 🙏 Acknowledgement
 Our code is built upon the open-source implementations of [TTC (CVPR-2025)](https://github.com/Sxing2/CLIP-Test-time-Counterattacks) and  [DOC (AAAI-26)](https://github.com/bookman233/DOC). We sincerely thank the authors for their excellent work. We also kindly ask you to consider citing their papers when using our code:
 ```
 @inproceedings{TTC,
