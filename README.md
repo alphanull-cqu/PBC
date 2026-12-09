@@ -29,7 +29,15 @@ The defensive perturbations will be saved in `Code/udp_results`.
 
 ## 📖 Reference
 ```
-soon
+@misc{PBC,
+      title={One Perturbation Is All You Need: Universal Test-Time Defense for CLIP via Prototype-Guided Bidirectional Optimization}, 
+      author={Zekun Li and Ziqi Zhou and Yuhang Zhou and Li Zheng and Yufei Song and Shangwei Guo and Tao Xiang},
+      year={2026},
+      eprint={2612.13157},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.13157}, 
+}
 ```
 
 
