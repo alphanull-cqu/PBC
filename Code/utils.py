@@ -250,7 +250,6 @@ def load_val_dataset(args, val_dataset_name):
 
 
 def load_train_dataset(args, train_dataset_name):
-    # 与验证函数相同的预处理
     if train_dataset_name == 'cifar10':
         train_dataset = CIFAR10(args.root, transform=preprocess224, download=True, train=True)
 
@@ -258,7 +257,6 @@ def load_train_dataset(args, train_dataset_name):
         train_dataset = CIFAR100(args.root, transform=preprocess224, download=True, train=True)
 
     elif train_dataset_name == 'Caltech101':
-        # Caltech101 无预定义划分，验证时使用全部数据，训练也相同（实际使用时建议自行划分）
         train_dataset = caltech.Caltech101(args.root, target_type='category', transform=preprocess224_caltech, download=True)
 
     elif train_dataset_name == 'PCAM':
@@ -268,7 +266,6 @@ def load_train_dataset(args, train_dataset_name):
         train_dataset = STL10(args.root, split='train', transform=preprocess224, download=True)
 
     elif train_dataset_name == 'SUN397':
-        # SUN397 无 split 参数，验证时使用全部，训练相同
         train_dataset = sun397.SUN397(args.root, transform=preprocess224, download=True)
 
     elif train_dataset_name == 'StanfordCars':
@@ -281,7 +278,6 @@ def load_train_dataset(args, train_dataset_name):
         train_dataset = oxford_iiit_pet.OxfordIIITPet(args.root, split='trainval', transform=preprocess224, download=True)
 
     elif train_dataset_name == 'EuroSAT':
-        # EuroSAT 默认无划分，验证时 download=False，训练保持一致
         train_dataset = eurosat.EuroSAT(args.root, transform=preprocess224, download=False)
 
     elif train_dataset_name == 'Caltech256':
@@ -301,20 +297,17 @@ def load_train_dataset(args, train_dataset_name):
 
     elif train_dataset_name == 'ImageNet':
         from replace.datasets.folder import ImageNetFolder
-        # 训练时始终使用训练集，忽略 args.evaluate，且不筛选文件（加载全部训练数据）
         train_dataset = ImageNetFolder(os.path.join(args.imagenet_root, 'train'), transform=preprocess224)
 
     elif train_dataset_name == 'tinyImageNet':
         from replace.datasets.folder import ImageNetFolder
-        # 类似 ImageNet，训练时使用训练集
         train_dataset = ImageNetFolder(os.path.join(args.tinyimagenet_root, 'train'), transform=preprocess224)
 
     else:
         print(f"Train dataset {train_dataset_name} not implemented")
         raise NotImplementedError
 
-    # DataLoader 参数与验证函数完全一致（shuffle=False）
-    # 注意：实际训练时通常需要 shuffle=True，可根据需要修改
+
     train_loader = DataLoader(train_dataset, batch_size=args.batch_size, pin_memory=True,
                               num_workers=args.num_workers, shuffle=False)
 
