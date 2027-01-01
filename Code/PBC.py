@@ -167,9 +167,9 @@ def train_udp(args, train_loader,model,prompter,add_prompter,):
         pbar = tqdm(train_loader)
 
         for images, target in pbar:
-            key=key+1
-            if key==31:
-                return universal_delta.detach()
+            # key=key+1
+            # if key==31:
+            #     return universal_delta.detach()
             images = images.cuda()
             target = target.cuda()
             with torch.enable_grad():
